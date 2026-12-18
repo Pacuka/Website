@@ -5,8 +5,8 @@
   (function(){
     try{
       var savedTheme = localStorage.getItem('pacuka-theme');
-      var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-      if(savedTheme === 'dark' || (!savedTheme && prefersDark)){ document.documentElement.setAttribute('data-theme','dark'); }
+      /* Dark by default; light only if the visitor explicitly picked it. */
+      if(savedTheme !== 'light'){ document.documentElement.setAttribute('data-theme','dark'); }
       var savedLang = localStorage.getItem('pacuka-lang');
       if(savedLang === 'hu'){ document.documentElement.setAttribute('lang','hu'); }
     }catch(e){}
@@ -16,11 +16,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Pacuka - home lab, apps & translating</title>
 <meta name="description" content="Pacuka's personal site: home lab tinkering, the open-source Tinta e-Kréta app, Android ROMs, and Hungarian localization.">
-<meta name="theme-color" content="#e9ebee" id="theme-color">
+<meta name="theme-color" content="#1a1d22" id="theme-color">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://pacuka.hu/">
 <meta property="og:title" content="Pacuka">
 <meta property="og:description" content="Home lab tinkerer, indie developer, translator.">
+<meta property="og:image" content="https://pacuka.hu/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Pacuka - home lab, apps and translating">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pacuka">
+<meta name="twitter:description" content="Home lab tinkerer, indie developer, translator.">
+<meta name="twitter:image" content="https://pacuka.hu/img/og.png">
 <link rel="canonical" href="https://pacuka.hu/">
 <link rel="icon" type="image/x-icon" href="/favicon.ico">
 <link rel="preload" href="fonts/SchibstedGrotesk-400-800-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -1068,7 +1076,7 @@
         placeNavInd();
       });
     }, { rootMargin: "-45% 0px -50% 0px" });
-    ["about","homelab","projects","translating","contact"].forEach(id => spy.observe($(id)));
+    ["top","about","homelab","projects","translating","contact"].forEach(id => spy.observe($(id)));
   });
 </script>
 
